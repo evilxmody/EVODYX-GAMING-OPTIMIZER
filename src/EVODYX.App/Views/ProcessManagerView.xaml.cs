@@ -51,7 +51,7 @@ namespace EVODYX.App.Views
             {
                 var processes = await vm.ProcessManager.GetRunningProcessesAsync();
 
-                await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+                await System.Windows.Application.Current.Dispatcher.InvokeAsync(async () =>
                 {
                     _processes.Clear();
 
@@ -61,7 +61,7 @@ namespace EVODYX.App.Views
                             !proc.ProcessName.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
                             continue;
 
-                        var isSuspended = vm.ProcessManager.GetSuspendedProcesses().Any(p => p.ProcessId == proc.ProcessId);
+                        var isSuspended = await vm.ProcessManager.IsProcessSuspendedAsync(proc.ProcessId);
                         var canSuspend = false;
                         try
                         {

@@ -2,7 +2,10 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shapes;
+using Path = System.Windows.Shapes.Path;
 using EVODYX.App.ViewModels;
 using EVODYX.App.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -75,8 +78,8 @@ namespace EVODYX.App
                 Style = (Style)FindResource("EVODYX_GhostButton"),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Thickness(16, 12),
-                Margin = new Thickness(4, 2),
+                Padding = new Thickness(16, 12, 16, 12),
+                Margin = new Thickness(4, 2, 4, 2),
                 Tag = key,
                 Content = new StackPanel
                 {
@@ -154,7 +157,8 @@ namespace EVODYX.App
 
         private void LoadView(Type viewType)
         {
-            var view = (UserControl)Activator.CreateInstance(viewType);
+            var view = (UserControl)App.Services.GetRequiredService(viewType);
+            view.DataContext = _viewModel;
             PageContent.Content = view;
 
             var fadeIn = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200));

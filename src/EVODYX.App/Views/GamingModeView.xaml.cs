@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 using EVODYX.App.ViewModels;
 using EVODYX.Core.Models;
 
@@ -11,15 +12,12 @@ namespace EVODYX.App.Views
 {
     public partial class GamingModeView : UserControl
     {
-        private readonly GamingModeViewModel _viewModel;
-        private DispatcherTimer _sessionTimer;
+        private DispatcherTimer? _sessionTimer;
         private TimeSpan _sessionTime;
 
         public GamingModeView()
         {
             InitializeComponent();
-            _viewModel = new GamingModeViewModel();
-            DataContext = _viewModel;
 
             Loaded += GamingModeView_Loaded;
         }
@@ -136,7 +134,7 @@ namespace EVODYX.App.Views
                     {
                         ProcessId = proc.ProcessId,
                         ProcessName = proc.ProcessName,
-                        MemoryMB = $"{proc.ProcessId > 0 ? 0 : 0} MB" // Would need actual memory
+                        MemoryMB = "N/A" // per-process memory not tracked for suspended list
                     });
                 }
                 SuspendedProcessesList.ItemsSource = suspendedItems;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using EVODYX.App.ViewModels;
 using EVODYX.Core.Interfaces;
@@ -28,7 +29,7 @@ namespace EVODYX.App.Views
         {
             if (DataContext is MainViewModel vm)
             {
-                var statuses = await vm.GamingModeService.GetAllOptimizationStatusesAsync();
+                var statuses = await vm.OptimizationService.GetAllOptimizationStatusesAsync();
                 var items = new ObservableCollection<OptimizationItem>();
 
                 foreach (var status in statuses)
@@ -63,7 +64,7 @@ namespace EVODYX.App.Views
                 btn.IsEnabled = false;
                 btn.Content = "Applying...";
 
-                var result = await vm.GamingModeService.ApplyOptimizationAsync(type);
+                var result = await vm.OptimizationService.ApplyOptimizationAsync(type);
 
                 if (result.Success)
                 {
@@ -86,7 +87,7 @@ namespace EVODYX.App.Views
                 btn.IsEnabled = false;
                 btn.Content = "Reverting...";
 
-                var result = await vm.GamingModeService.RevertOptimizationAsync(type);
+                var result = await vm.OptimizationService.RevertOptimizationAsync(type);
 
                 if (result.Success)
                 {
@@ -104,7 +105,7 @@ namespace EVODYX.App.Views
 
         private async Task RefreshList(MainViewModel vm)
         {
-            var statuses = await vm.GamingModeService.GetAllOptimizationStatusesAsync();
+            var statuses = await vm.OptimizationService.GetAllOptimizationStatusesAsync();
             var items = new ObservableCollection<OptimizationItem>();
 
             foreach (var status in statuses)

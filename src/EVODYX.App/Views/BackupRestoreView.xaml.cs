@@ -292,7 +292,7 @@ namespace EVODYX.App.Views
             Grid.SetRow(nameLabel, 1);
             grid.Children.Add(nameLabel);
 
-            var nameBox = new TextBox { Name = "NameBox", Padding = new Thickness(12, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E")), BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1), CaretBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")) };
+            var nameBox = new TextBox { Name = "NameBox", Padding = new Thickness(12, 8, 12, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E")), BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1), CaretBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")) };
             Grid.SetRow(nameBox, 2);
             grid.Children.Add(nameBox);
 
@@ -300,14 +300,14 @@ namespace EVODYX.App.Views
             Grid.SetRow(descLabel, 3);
             grid.Children.Add(descLabel);
 
-            var descBox = new TextBox { Name = "DescBox", Padding = new Thickness(12, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E")), BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1), CaretBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")) };
+            var descBox = new TextBox { Name = "DescBox", Padding = new Thickness(12, 8, 12, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E")), BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1), CaretBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")) };
             Grid.SetRow(descBox, 4);
             grid.Children.Add(descBox);
 
             var btnPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
-            var cancelBtn = new Button { Content = "Cancel", Padding = new Thickness(16, 8), Margin = new Thickness(0, 0, 8, 0), Background = Brushes.Transparent, BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1) };
+            var cancelBtn = new Button { Content = "Cancel", Padding = new Thickness(16, 8, 16, 8), Margin = new Thickness(0, 0, 8, 0), Background = Brushes.Transparent, BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")), BorderThickness = new Thickness(1) };
             cancelBtn.Click += (s, e) => { DialogResult = false; Close(); };
-            var okBtn = new Button { Content = "Create", Padding = new Thickness(16, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")), Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0A0A0A")), FontWeight = FontWeights.SemiBold };
+            var okBtn = new Button { Content = "Create", Padding = new Thickness(16, 8, 16, 8), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00FF88")), Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0A0A0A")), FontWeight = FontWeights.SemiBold };
             okBtn.Click += (s, e) =>
             {
                 BackupName = nameBox.Text;

@@ -250,7 +250,7 @@
             <!-- Backup Settings -->
             <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="BACKUP & RESTORE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <TextBlock Text="BACKUP &amp; RESTORE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
                         <StackPanel>
@@ -308,7 +308,7 @@
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <Button x:Name="BtnResetAllSettings" Style="{StaticResource EVODYX_DangerButton}" Content="RESET ALL SETTINGS TO DEFAULTS" Padding="20,10" Margin="0,0,8,0" Click="BtnResetAllSettings_Click"/>
-                        <Button x:Name="BtnClearAllData" Style="{StaticResource EVODYX_DangerButton}" Content="CLEAR ALL DATA & LOGS" Padding="20,10" Click="BtnClearAllData_Click"/>
+                        <Button x:Name="BtnClearAllData" Style="{StaticResource EVODYX_DangerButton}" Content="CLEAR ALL DATA &amp; LOGS" Padding="20,10" Click="BtnClearAllData_Click"/>
                     </StackPanel>
                 </StackPanel>
             </Border>

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using EVODYX.Core;
 using EVODYX.Core.Interfaces;
 using EVODYX.Services;
+using EVODYX.Services.Detectors;
 using EVODYX.Monitoring;
 using EVODYX.ProcessManager;
 using EVODYX.Profiles;
@@ -24,7 +25,7 @@ namespace EVODYX.App
 
             // Register Services layer
             services.AddSingleton<IEmulatorDetectorFactory, EmulatorDetectorFactory>();
-            services.AddSingleton<IProcessManager, ProcessManager>();
+            services.AddSingleton<IProcessManager, EVODYX.ProcessManager.ProcessManager>();
             services.AddSingleton<IProcessFilter, ProcessFilter>();
             services.AddSingleton<IMonitoringService, MonitoringService>();
             services.AddSingleton<IPerformanceHistory, PerformanceHistory>();

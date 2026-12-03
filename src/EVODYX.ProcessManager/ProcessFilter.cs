@@ -151,7 +151,9 @@ namespace EVODYX.ProcessManager
         public bool IsEmulatorProcess(string processName)
         {
             var name = processName.ToLowerInvariant();
-            return _emulatorProcesses.Contains(name);
+            // Process.ProcessName has no ".exe" suffix, so match both forms.
+            return _emulatorProcesses.Contains(name) ||
+                   _emulatorProcesses.Contains(name + ".exe");
         }
 
         public bool CanSafelySuspend(int processId, string processName, ProcessManagerSettings settings)

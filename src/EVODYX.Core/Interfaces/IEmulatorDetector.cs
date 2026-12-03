@@ -27,5 +27,7 @@ namespace EVODYX.Core.Interfaces
         IEmulatorDetector CreateDetector(EmulatorType type);
         IEnumerable<IEmulatorDetector> GetAllDetectors();
         Task<EmulatorInfo?> DetectAnyAsync();
+        void StartAllMonitoring(int intervalMs = 5000);
+        void StopAllMonitoring();
     }
 }

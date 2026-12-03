@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Management;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using EVODYX.Core.Interfaces;
@@ -50,7 +51,7 @@ namespace EVODYX.ProcessManager
                             MainModulePath = GetMainModulePath(proc),
                             MemoryBytes = proc.WorkingSet64,
                             StartTime = proc.StartTime,
-                            Priority = proc.BasePriority,
+                            Priority = SafePriority(proc),
                             HasMainWindow = proc.MainWindowHandle != IntPtr.Zero,
                             WindowTitle = proc.MainWindowTitle
                         };
@@ -89,7 +90,7 @@ namespace EVODYX.ProcessManager
                                 MainModulePath = GetMainModulePath(proc),
                                 MemoryBytes = proc.WorkingSet64,
                                 StartTime = proc.StartTime,
-                                Priority = proc.BasePriority,
+                                Priority = SafePriority(proc),
                                 HasMainWindow = proc.MainWindowHandle != IntPtr.Zero,
                                 WindowTitle = proc.MainWindowTitle,
                                 IsEmulatorProcess = _processFilter.IsEmulatorProcess(proc.ProcessName)
@@ -387,6 +388,12 @@ namespace EVODYX.ProcessManager
             });
         }
 
+        private static ProcessPriorityClass SafePriority(Process process)
+        {
+            try { return process.PriorityClass; }
+            catch { return ProcessPriorityClass.Normal; }
+        }
+
         public List<SuspendedProcessInfo> GetSuspendedProcesses()
         {
             lock (_lock)
@@ -529,7 +536,7 @@ namespace EVODYX.ProcessManager
         [DllImport("ntdll.dll")]
         private static extern int NtResumeProcess(IntPtr ProcessHandle);
 
-        private class SuspendedProcessInfo
+        public class SuspendedProcessInfo
         {
             public int ProcessId { get; set; }
             public string ProcessName { get; set; } = string.Empty;

@@ -5,7 +5,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EVODYX.Core.Interfaces;
 using EVODYX.Core.Models;
-using EVODYX.Core.Configuration;
+using EVODYXConfigManager = EVODYX.Core.Configuration.IConfigurationManager;
+using EVODYX.Profiles;
 using Microsoft.Extensions.Logging;
 
 namespace EVODYX.App.ViewModels
@@ -19,7 +20,18 @@ namespace EVODYX.App.ViewModels
         private readonly IProcessManager _processManager;
         private readonly IProfileManager _profileManager;
         private readonly IBackupService _backupService;
-        private readonly IConfigurationManager _configManager;
+        private readonly EVODYXConfigManager _configManager;
+        private readonly IOptimizationService _optimizationService;
+
+        public IBackupService BackupService => _backupService;
+        public IProcessManager ProcessManager => _processManager;
+        public IProfileManager ProfileManager => _profileManager;
+        public IMonitoringService MonitoringService => _monitoringService;
+        public IGamingModeService GamingModeService => _gamingModeService;
+        public EVODYXConfigManager ConfigManager => _configManager;
+        public IOptimizationService OptimizationService => _optimizationService;
+        public GamingModeSession? CurrentSession => _gamingModeService.CurrentSession;
+        public IProfileManager GetProfileManager() => _profileManager;
 
         [ObservableProperty]
         private string _currentPage = "Dashboard";
@@ -47,7 +59,8 @@ namespace EVODYX.App.ViewModels
             IProcessManager processManager,
             IProfileManager profileManager,
             IBackupService backupService,
-            IConfigurationManager configManager)
+            EVODYXConfigManager configManager,
+            IOptimizationService optimizationService)
         {
             _logger = logger;
             _detectorFactory = detectorFactory;
@@ -57,6 +70,7 @@ namespace EVODYX.App.ViewModels
             _profileManager = profileManager;
             _backupService = backupService;
             _configManager = configManager;
+            _optimizationService = optimizationService;
 
             _gamingModeService.StateChanged += OnGamingModeStateChanged;
             _gamingModeService.ProgressChanged += OnGamingModeProgressChanged;
@@ -104,7 +118,7 @@ namespace EVODYX.App.ViewModels
         }
 
         [RelayCommand]
-        private async Task StartGamingAsync()
+        public async Task StartGamingAsync()
         {
             if (DetectedEmulator == null)
             {
@@ -131,7 +145,7 @@ namespace EVODYX.App.ViewModels
         }
 
         [RelayCommand]
-        private async Task StopGamingAsync()
+        public async Task StopGamingAsync()
         {
             IsBusy = true;
             StatusMessage = "Deactivating Gaming Mode...";
@@ -152,17 +166,17 @@ namespace EVODYX.App.ViewModels
         }
 
         [RelayCommand]
-        private async Task OptimizeNowAsync()
+        public async Task OptimizeNowAsync()
         {
             IsBusy = true;
             StatusMessage = "Applying optimizations...";
 
             try
             {
-                var statuses = await _gamingModeService.GetAllOptimizationStatusesAsync();
+                var statuses = await _optimizationService.GetAllOptimizationStatusesAsync();
                 foreach (var status in statuses.Where(s => !s.IsApplied && !s.RequiresAdmin))
                 {
-                    await _gamingModeService.ApplyOptimizationAsync(status.Type);
+                    await _optimizationService.ApplyOptimizationAsync(status.Type);
                 }
 
                 StatusMessage = "Optimizations applied";
@@ -176,7 +190,7 @@ namespace EVODYX.App.ViewModels
         }
 
         [RelayCommand]
-        private async Task RestoreSystemAsync()
+        public async Task RestoreSystemAsync()
         {
             IsBusy = true;
             StatusMessage = "Restoring system...";
@@ -195,7 +209,7 @@ namespace EVODYX.App.ViewModels
         }
 
         [RelayCommand]
-        private async Task CreateBackupAsync()
+        public async Task CreateBackupAsync()
         {
             IsBusy = true;
             StatusMessage = "Creating backup...";

@@ -1,4 +1,3 @@
-
 name: Build EVODYX Gaming Optimizer
 
 on:
@@ -6,22 +5,22 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   SOLUTION_FILE: EVODYX-Gaming-Optimizer.sln
   APP_PROJECT: src/EVODYX.App/EVODYX.App.csproj
   TEST_PROJECT: tests/EVODYX.Tests/EVODYX.Tests.csproj
-  PUBLISH_DIR: publish/win-x64
-  DIST_DIR: dist
   EXE_NAME: EVODYX-GAMING-OPTIMIZER.exe
 
 jobs:
   build:
-    name: Build and Test
+    name: Build, Test and Publish
     runs-on: windows-latest
     timeout-minutes: 60
-    permissions:
-      contents: read
 
     steps:
       - name: Checkout repository
@@ -30,7 +29,7 @@ jobs:
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: 8.0.x
 
       - name: Verify project files
         shell: pwsh
@@ -41,12 +40,12 @@ jobs:
             "${{ env.TEST_PROJECT }}"
           )
           foreach ($file in $required) {
-            if (!(Test-Path $file)) {
-              Write-Error "Required file missing: $file"
-              exit 1
+            if (-not (Test-Path $file)) {
+              throw "Required project file not found: $file"
             }
           }
 
+      # Keep solution restore/build RID-neutral. win-x64 is applied only to publish.
       - name: Restore solution
         run: dotnet restore "${{ env.SOLUTION_FILE }}"
 
@@ -54,59 +53,55 @@ jobs:
         run: dotnet build "${{ env.SOLUTION_FILE }}" --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet test "${{ env.TEST_PROJECT }}" --configuration Release --no-build --verbosity normal
+        run: dotnet test "${{ env.TEST_PROJECT }}" --configuration Release --no-build --no-restore --verbosity normal
 
-      - name: Publish Windows x64 application
-        run: dotnet publish "${{ env.APP_PROJECT }}" --configuration Release --runtime win-x64 --self-contained true --output "${{ env.PUBLISH_DIR }}" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false
+      - name: Publish self-contained single-file win-x64 app
+        run: dotnet publish "${{ env.APP_PROJECT }}" --configuration Release --runtime win-x64 --self-contained true --output "./publish" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishReadyToRun=true -p:PublishTrimmed=false
 
       - name: Verify EXE
         shell: pwsh
         run: |
-          $exe = "${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}"
-          if (!(Test-Path $exe)) {
-            Write-Error "EXE not found: $exe"
-            exit 1
+          $exe = "./publish/${{ env.EXE_NAME }}"
+          if (-not (Test-Path $exe)) {
+            throw "Published EXE not found: $exe"
           }
-          $size = (Get-Item $exe).Length
-          if ($size -le 0) {
-            Write-Error "EXE is empty"
-            exit 1
+          $length = (Get-Item $exe).Length
+          if ($length -le 0) {
+            throw "Published EXE is empty"
           }
-          Write-Host "EXE verified: $size bytes"
+          Write-Host "Verified $exe ($length bytes)"
 
       - name: Prepare distribution
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path "${{ env.DIST_DIR }}" | Out-Null
-          Copy-Item "${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}" "${{ env.DIST_DIR }}/" -Force
-
           foreach ($folder in @("scripts", "profiles", "config")) {
             if (Test-Path $folder) {
-              Copy-Item $folder "${{ env.DIST_DIR }}/$folder" -Recurse -Force
+              Copy-Item $folder "./publish/$folder" -Recurse -Force
             }
           }
-
           $icon = "src/EVODYX.App/assets/evodyx.ico"
           if (Test-Path $icon) {
-            Copy-Item $icon "${{ env.DIST_DIR }}/evodyx.ico" -Force
+            Copy-Item $icon "./publish/evodyx.ico" -Force
           }
-
           foreach ($file in @("README.md", "LICENSE", "CHANGELOG.md")) {
             if (Test-Path $file) {
-              Copy-Item $file "${{ env.DIST_DIR }}/" -Force
+              Copy-Item $file "./publish/" -Force
             }
+          }
+          foreach ($folder in @("logs", "backups", "recovery")) {
+            New-Item -ItemType Directory -Force -Path "./publish/$folder" | Out-Null
           }
 
       - name: Create distribution ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path "${{ env.DIST_DIR }}/*" -DestinationPath "EVODYX-GAMING-OPTIMIZER-FULL.zip" -Force
+          Compress-Archive -Path "./publish/*" -DestinationPath "./EVODYX-GAMING-OPTIMIZER-FULL.zip" -Force
 
-      - name: Upload EXE
+      - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: EVODYX-GAMING-OPTIMIZER-exe
-          path: ${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}
+          path: ./publish/${{ env.EXE_NAME }}
           if-no-files-found: error
           retention-days: 30
 
@@ -114,6 +109,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: EVODYX-GAMING-OPTIMIZER-FULL
-          path: EVODYX-GAMING-OPTIMIZER-FULL.zip
+          path: ./EVODYX-GAMING-OPTIMIZER-FULL.zip
           if-no-files-found: error
           retention-days: 30

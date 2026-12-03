@@ -65,5 +65,7 @@ namespace EVODYX.Core.Interfaces
         bool IsNetworkProcess(int processId, string processName);
         bool IsInputProcess(int processId, string processName);
         bool IsSelfProcess(int processId);
+        bool IsEmulatorProcess(string processName);
+        bool CanSafelySuspend(int processId, string processName, EVODYX.Core.Configuration.ProcessManagerSettings settings);
     }
 }

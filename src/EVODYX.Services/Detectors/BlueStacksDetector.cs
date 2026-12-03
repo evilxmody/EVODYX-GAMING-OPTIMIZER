@@ -189,7 +189,7 @@ namespace EVODYX.Services.Detectors
                             MainModulePath = GetMainModulePath(proc),
                             MemoryBytes = proc.WorkingSet64,
                             StartTime = proc.StartTime,
-                            Priority = proc.BasePriority,
+                            Priority = SafePriority(proc),
                             IsEmulatorProcess = IsEmulatorProcess(proc.ProcessName),
                             HasMainWindow = proc.MainWindowHandle != IntPtr.Zero,
                             WindowTitle = proc.MainWindowTitle
@@ -265,6 +265,12 @@ namespace EVODYX.Services.Detectors
             }
             catch { }
             return string.Empty;
+        }
+
+        private static System.Diagnostics.ProcessPriorityClass SafePriority(Process process)
+        {
+            try { return process.PriorityClass; }
+            catch { return System.Diagnostics.ProcessPriorityClass.Normal; }
         }
 
         private string GetMainModulePath(Process process)

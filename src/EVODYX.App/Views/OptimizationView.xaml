@@ -75,7 +75,7 @@
                     <Path Width="20" Height="20" Fill="{StaticResource EVODYX_WarningBrush}" Data="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" Margin="0,0,12,0" VerticalAlignment="Top"/>
                     <StackPanel>
                         <TextBlock Text="IMPORTANT NOTICE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Foreground="{StaticResource EVODYX_WarningBrush}"/>
-                        <TextBlock Text="EVODYX Gaming Optimizer only applies safe, reversible optimizations. We NEVER disable Windows Defender, Windows Update, essential services, or security features. All changes can be reverted using the 'REVERT' button or the Backup & Restore module." Style="{StaticResource EVODYX_BodyText}" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource EVODYX_TextSecondaryBrush}"/>
+                        <TextBlock Text="EVODYX Gaming Optimizer only applies safe, reversible optimizations. We NEVER disable Windows Defender, Windows Update, essential services, or security features. All changes can be reverted using the 'REVERT' button or the Backup &amp; Restore module." Style="{StaticResource EVODYX_BodyText}" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource EVODYX_TextSecondaryBrush}"/>
                     </StackPanel>
                 </StackPanel>
             </Border>

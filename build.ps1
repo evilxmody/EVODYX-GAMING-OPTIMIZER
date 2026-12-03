@@ -72,7 +72,6 @@ Write-Header "Configuration: $Configuration"
 
 $SolutionPath = "EVODYX-Gaming-Optimizer.sln"
 $AppProject = "src/EVODYX.App/EVODYX.App.csproj"
-$TestProject = "tests/EVODYX.Tests/EVODYX.Tests.csproj"
 $PublishDir = Join-Path $PSScriptRoot $OutputDir
 
 if ($Clean) {
@@ -84,7 +83,7 @@ if ($Clean) {
 
 # Restore
 Write-Step "Restoring NuGet packages..."
-$restoreResult = dotnet restore $SolutionPath
+$restoreResult = dotnet restore $SolutionPath --runtime $Runtime
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Restore failed"
     exit $LASTEXITCODE
@@ -103,7 +102,7 @@ Write-Success "Build complete"
 # Run Tests
 if ($RunTests) {
     Write-Step "Running tests..."
-    $testResult = dotnet test $TestProject --configuration $Configuration --no-build --verbosity normal
+    $testResult = dotnet test $SolutionPath --configuration $Configuration --no-build --verbosity normal
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Some tests failed (check output above)"
         exit $LASTEXITCODE
@@ -124,10 +123,10 @@ if ($Publish) {
         "--self-contained", "true",
         "-p:PublishSingleFile=true",
         "-p:EnableCompressionInSingleFile=true",
+        "-p:IncludeNativeLibrariesForSelfExtract=true",
         "-p:PublishReadyToRun=true",
         "-p:PublishTrimmed=false",
-        "-o", $PublishDir,
-        "--no-build"
+        "-o", $PublishDir
     )
 
     $publishResult = dotnet @publishArgs

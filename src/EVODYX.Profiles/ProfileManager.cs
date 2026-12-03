@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using EVODYX.Core.Interfaces;
 using EVODYX.Core.Models;
-using EVODYX.Core.Configuration;
+using EVODYXConfigManager = EVODYX.Core.Configuration.IConfigurationManager;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -14,7 +14,7 @@ namespace EVODYX.Profiles
     public class ProfileManager : IProfileManager
     {
         private readonly ILogger<ProfileManager> _logger;
-        private readonly IConfigurationManager _configManager;
+        private readonly EVODYXConfigManager _configManager;
         private readonly Dictionary<EmulatorType, IEmulatorProfile> _profiles = new();
         private readonly string _profilesDirectory;
 
@@ -22,7 +22,7 @@ namespace EVODYX.Profiles
 
         public ProfileManager(
             ILogger<ProfileManager> logger,
-            IConfigurationManager configManager,
+            EVODYXConfigManager configManager,
             BlueStacksProfile blueStacksProfile,
             MSIAppPlayerProfile msiAppPlayerProfile,
             GameLoopProfile gameLoopProfile)
@@ -74,7 +74,7 @@ namespace EVODYX.Profiles
                 var config = _configManager.Configuration;
                 if (!config.Profiles.ContainsKey(profile.Type.ToString()))
                 {
-                    config.Profiles[profile.Type.ToString()] = new EmulatorProfileSettings();
+                    config.Profiles[profile.Type.ToString()] = new EVODYX.Core.Configuration.EmulatorProfileSettings();
                 }
                 config.Profiles[profile.Type.ToString()].Enabled = profile.Enabled;
                 config.Profiles[profile.Type.ToString()].CustomSettings = profile.CustomSettings;

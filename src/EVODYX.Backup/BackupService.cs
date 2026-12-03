@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -8,7 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using EVODYX.Core.Interfaces;
 using EVODYX.Core.Models;
-using EVODYX.Core.Configuration;
+using EVODYXConfigManager = EVODYX.Core.Configuration.IConfigurationManager;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
@@ -17,7 +18,7 @@ namespace EVODYX.Backup
     public class BackupService : IBackupService
     {
         private readonly ILogger<BackupService> _logger;
-        private readonly IConfigurationManager _configManager;
+        private readonly EVODYXConfigManager _configManager;
         private readonly IRecoveryJournal _recoveryJournal;
         private readonly string _backupDirectory;
         private readonly object _lock = new();
@@ -27,7 +28,7 @@ namespace EVODYX.Backup
 
         public BackupService(
             ILogger<BackupService> logger,
-            IConfigurationManager configManager,
+            EVODYXConfigManager configManager,
             IRecoveryJournal recoveryJournal)
         {
             _logger = logger;

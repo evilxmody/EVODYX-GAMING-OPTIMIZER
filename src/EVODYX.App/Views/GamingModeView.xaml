@@ -175,7 +175,7 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="SUSPENDED PROCESSES" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold"/>
                             <TextBlock Grid.Column="1" x:Name="SuspendedCountText" Text="0" Style="{StaticResource EVODYX_CaptionText}" FontSize="12" Foreground="{StaticResource EVODYX_PrimaryBrush}" VerticalAlignment="Center"
-                                       Background="{StaticResource EVODYX_Charcoal}" Padding="8,4" CornerRadius="12"/>
+                                       Background="{StaticResource EVODYX_Charcoal}" Padding="8,4"/>
                         </Grid>
 
                         <ListView x:Name="SuspendedProcessesList" Style="{StaticResource EVODYX_ListView}" Height="300" Margin="0,12,0,0">

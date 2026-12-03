@@ -94,12 +94,12 @@ namespace EVODYX.App.Views
                 }
             };
 
-            _viewModel.CpuSeries = CpuChart.Series;
-            _viewModel.CpuYAxis = CpuChart.YAxes;
-            _viewModel.CpuXAxis = CpuChart.XAxes;
-            _viewModel.RamSeries = RamChart.Series;
-            _viewModel.RamYAxis = RamChart.YAxes;
-            _viewModel.RamXAxis = RamChart.XAxes;
+            _viewModel.CpuSeries = CpuChart.Series?.ToArray() ?? Array.Empty<ISeries>();
+            _viewModel.CpuYAxis = CpuChart.YAxes?.OfType<Axis>().ToArray() ?? Array.Empty<Axis>();
+            _viewModel.CpuXAxis = CpuChart.XAxes?.OfType<Axis>().ToArray() ?? Array.Empty<Axis>();
+            _viewModel.RamSeries = RamChart.Series?.ToArray() ?? Array.Empty<ISeries>();
+            _viewModel.RamYAxis = RamChart.YAxes?.OfType<Axis>().ToArray() ?? Array.Empty<Axis>();
+            _viewModel.RamXAxis = RamChart.XAxes?.OfType<Axis>().ToArray() ?? Array.Empty<Axis>();
         }
 
         public void UpdatePerformance(SystemPerformanceInfo performance)

@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using EVODYX.App.ViewModels;
 using EVODYX.App.Views;
 using EVODYX.Core;
@@ -19,6 +20,7 @@ namespace EVODYX.App
     public partial class App : Application
     {
         private IHost? _host;
+        public static IServiceProvider Services { get; private set; } = null!;
 
         protected override async void OnStartup(StartupEventArgs e)
         {
@@ -26,6 +28,7 @@ namespace EVODYX.App
 
             _host = CreateHostBuilder().Build();
 
+            Services = _host.Services;
             await _host.StartAsync();
 
             var mainWindow = _host.Services.GetRequiredService<MainWindow>();
@@ -60,6 +63,13 @@ namespace EVODYX.App
                     services.AddTransient<OptimizationView>();
                     services.AddTransient<BackupRestoreView>();
                     services.AddTransient<SettingsView>();
+                })
+                .ConfigureLogging(logging =>
+                {
+                    logging.ClearProviders();
+                    logging.AddConsole();
+                    logging.AddDebug();
+                    logging.SetMinimumLevel(LogLevel.Information);
                 });
         }
     }

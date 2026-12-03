@@ -1,11 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using EVODYX.Core.Configuration;
 
 namespace EVODYX.Core
 {
     /// <summary>
-    /// Registers EVODYX.Core services only. Logging providers are configured by the host
-    /// in the application composition root.
+    /// Registers only EVODYX.Core services. Logging providers are configured
+    /// by the WPF application's Generic Host composition root.
     /// </summary>
     public static class DependencyInjection
     {
@@ -20,8 +20,9 @@ namespace EVODYX.Core
             services.AddSingleton(sp =>
                 sp.GetRequiredService<EVODYX.Core.Configuration.IConfigurationManager>().Configuration);
 
-            // The Generic Host configures logging providers. Core only sets the level.
-            services.AddLogging(builder => builder.SetMinimumLevel(LogLevel.Information));
+            services.AddSingleton<Microsoft.Extensions.Options.IOptions<EVODYXConfiguration>>(sp =>
+                Microsoft.Extensions.Options.Options.Create(
+                    sp.GetRequiredService<EVODYXConfiguration>()));
 
             return services;
         }

@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:System="clr-namespace:System;assembly=System.Runtime">
 
     <!-- EVODYX Color Palette -->
     <Color x:Key="EVODYX_Black">#FF0A0A0A</Color>
@@ -83,7 +84,7 @@
         <Setter Property="FontFamily" Value="{StaticResource EVODYX_FontFamily}"/>
         <Setter Property="Foreground" Value="{StaticResource EVODYX_TextPrimaryBrush}"/>
         <Setter Property="FontSize" Value="{StaticResource EVODYX_FontSize_MD}"/>
-        <Setter Property="TextRenderingMode" Value="ClearType"/>
+        <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled"/>
     </Style>
 
     <Style x:Key="EVODYX_Heading1" TargetType="TextBlock" BasedOn="{StaticResource EVODYX_BaseTextBlock}">
@@ -270,7 +271,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{StaticResource EVODYX_LightCharcoal}"/>
-                            <Setter TargetName="Border" Property="Foreground" Value="{StaticResource EVODYX_PrimaryBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource EVODYX_PrimaryBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

@@ -36,7 +36,7 @@ namespace EVODYX.Profiles
         string Name { get; }
         string DisplayName { get; }
         bool Enabled { get; set; }
-        EmulatorProfileSettings Settings { get; }
+        EmulatorProfileSettings Settings { get; set; }
         Dictionary<string, object> CustomSettings { get; set; }
         Task<bool> ValidateAsync();
         Task ApplyAsync(EmulatorInfo emulator);
