@@ -1,0 +1,503 @@
+<UserControl x:Class="EVODYX.App.Views.EmulatorProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Profile Selector -->
+        <Border Grid.Row="0" Style="{StaticResource EVODYX_Card}" Padding="20" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="SELECT PROFILE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                <ComboBox x:Name="ProfileSelector" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="300" HorizontalAlignment="Left" SelectionChanged="ProfileSelector_SelectionChanged">
+                    <ComboBoxItem Content="BlueStacks 5" Tag="BlueStacks"/>
+                    <ComboBoxItem Content="MSI App Player" Tag="MSIAppPlayer"/>
+                    <ComboBoxItem Content="GameLoop" Tag="GameLoop"/>
+                </ComboBox>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnSaveProfile" Style="{StaticResource EVODYX_PrimaryButton}" Content="SAVE PROFILE" Padding="20,10" Margin="0,0,8,0" Click="BtnSaveProfile_Click"/>
+                    <Button x:Name="BtnResetProfile" Style="{StaticResource EVODYX_SecondaryButton}" Content="RESET TO DEFAULTS" Padding="20,10" Click="BtnResetProfile_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Profile Settings -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Style="{StaticResource EVODYX_ScrollBar}">
+            <StackPanel x:Name="ProfileSettingsPanel" Orientation="Vertical">
+                <!-- BlueStacks Profile -->
+                <Border x:Name="BlueStacksPanel" Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16" Visibility="Visible">
+                    <StackPanel Orientation="Vertical">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Grid.Column="0" Width="48" Height="48" Fill="{StaticResource EVODYX_GreenGradient}" Effect="{StaticResource EVODYX_GreenGlow}" Margin="0,0,16,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="BlueStacks 5 Profile" Style="{StaticResource EVODYX_Heading3}" FontSize="18"/>
+                                <TextBlock Text="Configure optimization settings for BlueStacks 5" Style="{StaticResource EVODYX_CaptionText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Style="{StaticResource EVODYX_Separator}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left Column -->
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="GAMING MODE SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Gaming Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_EnableGamingMode" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Focus Assist" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_EnableFocusAssist" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Optimize Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_OptimizePowerPlan" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Suspend Background Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_SuspendBackground" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Preferred Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="BS_PowerPlan" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="200" SelectedIndex="1">
+                                            <ComboBoxItem Content="High Performance"/>
+                                            <ComboBoxItem Content="Ultimate Performance"/>
+                                            <ComboBoxItem Content="Balanced"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Right Column -->
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="EMULATOR SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="RAM Allocation (MB)" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="BS_RamSize" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4096" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="CPU Cores" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="BS_CpuCores" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Resolution" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="BS_Resolution" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="2">
+                                            <ComboBoxItem Content="1280x720"/>
+                                            <ComboBoxItem Content="1600x900"/>
+                                            <ComboBoxItem Content="1920x1080"/>
+                                            <ComboBoxItem Content="2560x1440"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="DPI" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="BS_Dpi" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="240" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="FPS Cap" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="BS_FpsCap" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="60" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Hyper-V" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_EnableHyperV" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Virtualization" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="BS_EnableVirtualization" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="GPU Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ComboBox x:Name="BS_GpuMode" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="0">
+                                        <ComboBoxItem Content="Auto"/>
+                                        <ComboBoxItem Content="Vulkan"/>
+                                        <ComboBoxItem Content="OpenGL"/>
+                                        <ComboBoxItem Content="DirectX"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- MSI App Player Profile -->
+                <Border x:Name="MSIPanel" Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16" Visibility="Collapsed">
+                    <StackPanel Orientation="Vertical">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Grid.Column="0" Width="48" Height="48" Fill="{StaticResource EVODYX_Blue}" Effect="{StaticResource EVODYX_Shadow_MD}" Margin="0,0,16,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="MSI App Player Profile" Style="{StaticResource EVODYX_Heading3}" FontSize="18"/>
+                                <TextBlock Text="Configure optimization settings for MSI App Player" Style="{StaticResource EVODYX_CaptionText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Style="{StaticResource EVODYX_Separator}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="GAMING MODE SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Gaming Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_EnableGamingMode" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Focus Assist" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_EnableFocusAssist" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Optimize Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_OptimizePowerPlan" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Suspend Background Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_SuspendBackground" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Preferred Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="MSI_PowerPlan" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="200" SelectedIndex="1">
+                                            <ComboBoxItem Content="High Performance"/>
+                                            <ComboBoxItem Content="Ultimate Performance"/>
+                                            <ComboBoxItem Content="Balanced"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="EMULATOR SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="RAM Allocation (MB)" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="MSI_RamSize" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4096" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="CPU Cores" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="MSI_CpuCores" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Resolution" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="MSI_Resolution" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="2">
+                                            <ComboBoxItem Content="1280x720"/>
+                                            <ComboBoxItem Content="1600x900"/>
+                                            <ComboBoxItem Content="1920x1080"/>
+                                            <ComboBoxItem Content="2560x1440"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="DPI" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="MSI_Dpi" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="240" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="FPS Cap" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="MSI_FpsCap" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="60" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Root Access" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_RootAccess" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="False"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Virtualization" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="MSI_EnableVirtualization" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="GPU Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ComboBox x:Name="MSI_GpuMode" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="0">
+                                        <ComboBoxItem Content="Auto"/>
+                                        <ComboBoxItem Content="Vulkan"/>
+                                        <ComboBoxItem Content="OpenGL"/>
+                                        <ComboBoxItem Content="DirectX"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- GameLoop Profile -->
+                <Border x:Name="GameLoopPanel" Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16" Visibility="Collapsed">
+                    <StackPanel Orientation="Vertical">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Grid.Column="0" Width="48" Height="48" Fill="{StaticResource EVODYX_Orange}" Effect="{StaticResource EVODYX_Shadow_MD}" Margin="0,0,16,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="GameLoop Profile" Style="{StaticResource EVODYX_Heading3}" FontSize="18"/>
+                                <TextBlock Text="Configure optimization settings for GameLoop" Style="{StaticResource EVODYX_CaptionText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Style="{StaticResource EVODYX_Separator}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="GAMING MODE SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Gaming Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_EnableGamingMode" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Focus Assist" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_EnableFocusAssist" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Optimize Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_OptimizePowerPlan" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Suspend Background Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_SuspendBackground" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Preferred Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="GL_PowerPlan" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="200" SelectedIndex="1">
+                                            <ComboBoxItem Content="High Performance"/>
+                                            <ComboBoxItem Content="Ultimate Performance"/>
+                                            <ComboBoxItem Content="Balanced"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="EMULATOR SETTINGS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="RAM Allocation (MB)" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="GL_RamSize" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4096" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="CPU Cores" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="GL_CpuCores" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="4" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Resolution" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <ComboBox x:Name="GL_Resolution" Grid.Column="1" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="2">
+                                            <ComboBoxItem Content="1280x720"/>
+                                            <ComboBoxItem Content="1600x900"/>
+                                            <ComboBoxItem Content="1920x1080"/>
+                                            <ComboBoxItem Content="2560x1440"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="DPI" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="GL_Dpi" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="240" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="FPS Cap" Style="{StaticResource EVODYX_BodyText}"/>
+                                        <TextBox x:Name="GL_FpsCap" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="60" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Root Access" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_RootAccess" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="False"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Enable Virtualization" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ToggleButton x:Name="GL_EnableVirtualization" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="Engine Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ComboBox x:Name="GL_EngineMode" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="0">
+                                        <ComboBoxItem Content="Performance"/>
+                                        <ComboBoxItem Content="Balanced"/>
+                                        <ComboBoxItem Content="Compatibility"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                                    <TextBlock Text="GPU Mode" Style="{StaticResource EVODYX_BodyText}"/>
+                                    <ComboBox x:Name="GL_GpuMode" Style="{StaticResource EVODYX_ComboBox}" Width="150" SelectedIndex="0">
+                                        <ComboBoxItem Content="Auto"/>
+                                        <ComboBoxItem Content="Vulkan"/>
+                                        <ComboBoxItem Content="OpenGL"/>
+                                        <ComboBoxItem Content="DirectX"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

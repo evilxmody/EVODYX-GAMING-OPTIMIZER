@@ -1,0 +1,317 @@
+<UserControl x:Class="EVODYX.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource EVODYX_ScrollBar}">
+        <StackPanel Orientation="Vertical" Margin="0,0,0,24">
+
+            <!-- General Settings -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="GENERAL" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Start with Windows" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Launch EVODYX automatically at startup" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="AutoStartToggle" Style="{StaticResource EVODYX_ToggleSwitch}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Minimize to Tray" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Keep running in system tray when closed" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="MinimizeToTrayToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Start Minimized" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Start application minimized to tray" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="StartMinimizedToggle" Style="{StaticResource EVODYX_ToggleSwitch}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Check for Updates" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Automatically check for application updates" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="CheckUpdatesToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Language" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ComboBox x:Name="LanguageCombo" Style="{StaticResource EVODYX_ComboBox}" Width="200" SelectedIndex="0">
+                            <ComboBoxItem Content="English (US)"/>
+                            <ComboBoxItem Content="English (UK)"/>
+                            <ComboBoxItem Content="Spanish"/>
+                            <ComboBoxItem Content="French"/>
+                            <ComboBoxItem Content="German"/>
+                            <ComboBoxItem Content="Chinese (Simplified)"/>
+                            <ComboBoxItem Content="Japanese"/>
+                            <ComboBoxItem Content="Korean"/>
+                            <ComboBoxItem Content="Arabic"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Theme" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ComboBox x:Name="ThemeCombo" Style="{StaticResource EVODYX_ComboBox}" Width="200" SelectedIndex="0">
+                            <ComboBoxItem Content="Dark (Default)"/>
+                            <ComboBoxItem Content="System"/>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Gaming Mode Settings -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="GAMING MODE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Auto-Activate on Emulator" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Automatically activate Gaming Mode when emulator detected" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="AutoActivateToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Enable Focus Assist" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Suppress notifications during gaming" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="FocusAssistToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Optimize Power Plan" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Switch to high performance power plan" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="PowerPlanToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Suspend Background Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Free resources by suspending selected processes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="SuspendProcessesToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Restore on Exit" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Automatically restore system when emulator closes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="RestoreOnExitToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Emulator Detection Interval (ms)" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBox x:Name="DetectionIntervalBox" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="5000" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Monitoring Settings -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="MONITORING" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Enable Monitoring" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Track system performance in real-time" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="MonitoringToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Update Interval (ms)" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBox x:Name="MonitorIntervalBox" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="1000" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Show CPU Temperature" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ShowCpuTempToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Show GPU Temperature" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ShowGpuTempToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Show GPU Usage" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ShowGpuUsageToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="History Length (samples)" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBox x:Name="HistoryLengthBox" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="60" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Process Manager Settings -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="PROCESS MANAGER" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Protect System Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Never suspend critical Windows processes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ProtectSystemToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Protect Security Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Never suspend antivirus/security software" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ProtectSecurityToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Protect Graphics Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Never suspend GPU driver processes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ProtectGraphicsToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Protect Audio Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Never suspend audio driver processes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ProtectAudioToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Protect Network Processes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Never suspend network driver processes" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="ProtectNetworkToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Warn Before Suspending Unsaved Apps" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Show warning for apps with unsaved data" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="WarnUnsavedToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Backup Settings -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="BACKUP & RESTORE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Auto Backup Before Changes" Style="{StaticResource EVODYX_BodyText}"/>
+                            <TextBlock Text="Create backup before applying optimizations" Style="{StaticResource EVODYX_CaptionText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="AutoBackupToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Max Backups to Keep" Style="{StaticResource EVODYX_BODYText}"/>
+                            <TextBox x:Name="MaxBackupsBox" Grid.Column="1" Style="{StaticResource EVODYX_TextBox}" Width="100" Text="50" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Include Registry" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="IncludeRegistryToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Include Process State" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="IncludeProcessToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Include Power Settings" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="IncludePowerToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Compress Backups" Style="{StaticResource EVODYX_BodyText}"/>
+                        </StackPanel>
+                        <ToggleButton x:Name="CompressBackupsToggle" Style="{StaticResource EVODYX_ToggleSwitch}" IsChecked="True"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Danger Zone -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Background="#33330000" BorderBrush="{StaticResource EVODYX_DangerBrush}">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="DANGER ZONE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Foreground="{StaticResource EVODYX_DangerBrush}" Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnResetAllSettings" Style="{StaticResource EVODYX_DangerButton}" Content="RESET ALL SETTINGS TO DEFAULTS" Padding="20,10" Margin="0,0,8,0" Click="BtnResetAllSettings_Click"/>
+                        <Button x:Name="BtnClearAllData" Style="{StaticResource EVODYX_DangerButton}" Content="CLEAR ALL DATA & LOGS" Padding="20,10" Click="BtnClearAllData_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

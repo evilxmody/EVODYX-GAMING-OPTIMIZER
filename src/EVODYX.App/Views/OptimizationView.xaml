@@ -1,0 +1,84 @@
+<UserControl x:Class="EVODYX.App.Views.OptimizationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource EVODYX_ScrollBar}">
+        <StackPanel Orientation="Vertical" Margin="0,0,0,24">
+
+            <!-- Header -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="24" Margin="0,0,0,16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="SYSTEM OPTIMIZATIONS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold"/>
+                    <TextBlock Text="Apply safe, reversible system optimizations for gaming performance. Each optimization can be individually applied or reverted." Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Optimizations List -->
+            <ItemsControl x:Name="OptimizationsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource EVODYX_Card}" Padding="20" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Ellipse Grid.Column="0" Width="48" Height="48" Fill="{Binding IconColor}" Effect="{StaticResource EVODYX_Shadow_SM}" Margin="0,0,16,0"/>
+                                <Path Grid.Column="0" Width="24" Height="24" Fill="{StaticResource EVODYX_Black}" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{Binding IconPath}"/>
+
+                                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource EVODYX_Heading3}" FontSize="16"/>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource EVODYX_CaptionText}" Margin="0,4,0,0" TextWrapping="Wrap" MaxWidth="500"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="Status: " Style="{StaticResource EVODYX_CaptionText}"/>
+                                        <TextBlock x:Name="StatusText" Text="{Binding Status}" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Foreground="{Binding StatusColor}"/>
+                                        <TextBlock Text="  •  " Style="{StaticResource EVODYX_CaptionText}"/>
+                                        <TextBlock Text="Admin: " Style="{StaticResource EVODYX_CaptionText}"/>
+                                        <TextBlock Text="{Binding RequiresAdmin}" Style="{StaticResource EVODYX_CaptionText}" Foreground="{Binding AdminColor}"/>
+                                        <TextBlock Text="  •  " Style="{StaticResource EVODYX_CaptionText}"/>
+                                        <TextBlock Text="Restart: " Style="{StaticResource EVODYX_CaptionText}"/>
+                                        <TextBlock Text="{Binding RequiresRestart}" Style="{StaticResource EVODYX_CaptionText}" Foreground="{Binding RestartColor}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <Button x:Name="BtnApply" Style="{StaticResource EVODYX_PrimaryButton}" Content="APPLY" Padding="16,8" Margin="0,0,8,0"
+                                            Visibility="{Binding IsApplied, Converter={StaticResource InverseBoolToVis}}"
+                                            Click="BtnApply_Click" Tag="{Binding Type}"/>
+                                    <Button x:Name="BtnRevert" Style="{StaticResource EVODYX_SecondaryButton}" Content="REVERT" Padding="16,8"
+                                            Visibility="{Binding IsApplied, Converter={StaticResource BoolToVis}}"
+                                            Click="BtnRevert_Click" Tag="{Binding Type}"/>
+                                </StackPanel>
+
+                                <Border Grid.Column="3" Width="1" Background="{StaticResource EVODYX_CardBorderBrush}" Margin="16,0,0,0" VerticalAlignment="Stretch"/>
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <TextBlock Text="{Binding Warning}" Style="{StaticResource EVODYX_CaptionText}" FontSize="10" Foreground="{StaticResource EVODYX_WarningBrush}" TextWrapping="Wrap" MaxWidth="200"
+                                               Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Warning Notice -->
+            <Border Style="{StaticResource EVODYX_Card}" Padding="20" Background="#33330000" BorderBrush="{StaticResource EVODYX_WarningBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <Path Width="20" Height="20" Fill="{StaticResource EVODYX_WarningBrush}" Data="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" Margin="0,0,12,0" VerticalAlignment="Top"/>
+                    <StackPanel>
+                        <TextBlock Text="IMPORTANT NOTICE" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Foreground="{StaticResource EVODYX_WarningBrush}"/>
+                        <TextBlock Text="EVODYX Gaming Optimizer only applies safe, reversible optimizations. We NEVER disable Windows Defender, Windows Update, essential services, or security features. All changes can be reverted using the 'REVERT' button or the Backup & Restore module." Style="{StaticResource EVODYX_BodyText}" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource EVODYX_TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

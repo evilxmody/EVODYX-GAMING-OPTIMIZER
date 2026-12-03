@@ -1,0 +1,222 @@
+<UserControl x:Class="EVODYX.App.Views.PerformanceMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Current Metrics -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource EVODYX_Card}" Padding="16">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="CPU" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="CpuValue" Text="0%" Style="{StaticResource EVODYX_Heading3}" FontSize="22" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+                    <TextBlock x:Name="CpuDetail" Text="0°C" Style="{StaticResource EVODYX_CaptionText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource EVODYX_Card}" Padding="16" Margin="16,0,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="GPU" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="GpuValue" Text="0%" Style="{StaticResource EVODYX_Heading3}" FontSize="22" Foreground="{StaticResource EVODYX_InfoBrush}"/>
+                    <TextBlock x:Name="GpuDetail" Text="0°C" Style="{StaticResource EVODYX_CaptionText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource EVODYX_Card}" Padding="16" Margin="16,0,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="RAM" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="RamValue" Text="0%" Style="{StaticResource EVODYX_Heading3}" FontSize="22" Foreground="{StaticResource EVODYX_WarningBrush}"/>
+                    <TextBlock x:Name="RamDetail" Text="0 GB / 0 GB" Style="{StaticResource EVODYX_CaptionText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Style="{StaticResource EVODYX_Card}" Padding="16" Margin="16,0,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="CPU TEMP" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="CpuTempValue" Text="N/A" Style="{StaticResource EVODYX_Heading3}" FontSize="22" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+                    <TextBlock Text="°C" Style="{StaticResource EVODYX_CaptionText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Style="{StaticResource EVODYX_Card}" Padding="16" Margin="16,0,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="GPU TEMP" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="GpuTempValue" Text="N/A" Style="{StaticResource EVODYX_Heading3}" FontSize="22" Foreground="{StaticResource EVODYX_InfoBrush}"/>
+                    <TextBlock Text="°C" Style="{StaticResource EVODYX_CaptionText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="5" Style="{StaticResource EVODYX_Card}" Padding="16" Margin="16,0,0,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="UPTIME" Style="{StaticResource EVODYX_CaptionText}"/>
+                    <TextBlock x:Name="UptimeValue" Text="00:00:00" Style="{StaticResource EVODYX_Heading3}" FontSize="22" FontFamily="Consolas" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Charts -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource EVODYX_Card}" Padding="20" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="CPU USAGE HISTORY (60s)" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold"/>
+                    <lvc:CartesianChart Grid.Row="1" x:Name="CpuChart" Height="200" Series="{Binding CpuSeries}" YAxes="{Binding CpuYAxis}" XAxes="{Binding CpuXAxis}" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource EVODYX_Card}" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="RAM USAGE HISTORY (60s)" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold"/>
+                    <lvc:CartesianChart Grid.Row="1" x:Name="RamChart" Height="200" Series="{Binding RamSeries}" YAxes="{Binding RamYAxis}" XAxes="{Binding RamXAxis}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Detailed Info Grid -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource EVODYX_Card}" Padding="20" Margin="0,0,16,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="SYSTEM INFORMATION" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <Grid x:Name="SystemInfoGrid">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="OS:" Style="{StaticResource EVODYX_BodyText}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="OsInfo" Text="Loading..." Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="CPU:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CpuInfo" Text="Loading..." Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="GPU:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="GpuInfo" Text="Loading..." Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Logical Cores:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="LogicalCoresInfo" Text="0" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Physical Cores:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="PhysicalCoresInfo" Text="0" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Total RAM:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="TotalRamInfo" Text="0 GB" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource EVODYX_Card}" Padding="20" Margin="0,0,16,0">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="GPU DETAILS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <Grid x:Name="GpuDetailsGrid">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" Style="{StaticResource EVODYX_BodyText}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="GpuNameInfo" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="VRAM:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="GpuVramInfo" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Driver Version:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="GpuDriverInfo" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Driver Date:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="GpuDriverDateInfo" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource EVODYX_Card}" Padding="20">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="SESSION STATISTICS" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <Grid x:Name="SessionStatsGrid">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Avg CPU:" Style="{StaticResource EVODYX_BodyText}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="AvgCpuStat" Text="0%" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Peak CPU:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="PeakCpuStat" Text="0%" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Avg RAM:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="AvgRamStat" Text="0%" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Peak RAM:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="PeakRamStat" Text="0%" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Avg GPU:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="AvgGpuStat" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Peak GPU:" Style="{StaticResource EVODYX_BodyText}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="PeakGpuStat" Text="N/A" Style="{StaticResource EVODYX_BodyText}" HorizontalAlignment="Right" Foreground="{StaticResource EVODYX_PrimaryBrush}" Margin="0,8,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

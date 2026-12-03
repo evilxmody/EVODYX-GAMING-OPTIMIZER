@@ -1,0 +1,130 @@
+<Window x:Class="EVODYX.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EVODYX.App"
+        xmlns:views="clr-namespace:EVODYX.App.Views"
+        mc:Ignorable="d"
+        Title="EVODYX GAMING OPTIMIZER"
+        Height="900" Width="1400"
+        MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource EVODYX_Window}"
+        Background="{StaticResource EVODYX_BackgroundBrush}"
+        Icon="pack://application:,,,/assets/evodyx.ico">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40"
+                      CornerRadius="0"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title Bar -->
+        <Border Grid.Row="0" Background="{StaticResource EVODYX_DarkCharcoal}" BorderBrush="{StaticResource EVODYX_CardBorderBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo & Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Ellipse Width="28" Height="28" Fill="{StaticResource EVODYX_GreenGradient}" Effect="{StaticResource EVODYX_GreenGlow}" Margin="0,0,10,0"/>
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="EVODYX GAMING OPTIMIZER" Style="{StaticResource EVODYX_Heading3}" FontSize="14" Foreground="{StaticResource EVODYX_PrimaryBrush}"/>
+                        <TextBlock Text="v1.0.0" Style="{StaticResource EVODYX_CaptionText}" FontSize="9"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Window Controls -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="BtnMinimize" Style="{StaticResource EVODYX_GhostButton}" Width="36" Height="36" ToolTip="Minimize" Click="BtnMinimize_Click">
+                        <Path Width="16" Height="2" Fill="{StaticResource EVODYX_TextSecondaryBrush}" Data="M 0 1 L 16 1" StrokeThickness="2" Stroke="{StaticResource EVODYX_TextSecondaryBrush}"/>
+                    </Button>
+                    <Button x:Name="BtnMaximize" Style="{StaticResource EVODYX_GhostButton}" Width="36" Height="36" ToolTip="Maximize" Click="BtnMaximize_Click">
+                        <Path x:Name="MaximizeIcon" Width="16" Height="16" Fill="Transparent" Stroke="{StaticResource EVODYX_TextSecondaryBrush}" StrokeThickness="1.5" Data="M 2 2 L 14 2 L 14 14 L 2 14 Z"/>
+                    </Button>
+                    <Button x:Name="BtnClose" Style="{StaticResource EVODYX_GhostButton}" Width="36" Height="36" ToolTip="Close" Click="BtnClose_Click">
+                        <Path Width="16" Height="16" Fill="Transparent" Stroke="{StaticResource EVODYX_TextSecondaryBrush}" StrokeThickness="1.5" Data="M 4 4 L 12 12 M 12 4 L 4 12"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Navigation Sidebar -->
+            <Border Grid.Column="0" Background="{StaticResource EVODYX_DarkCharcoal}" BorderBrush="{StaticResource EVODYX_CardBorderBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Nav Header -->
+                    <Border Grid.Row="0" Padding="16,16,16,8" BorderBrush="{StaticResource EVODYX_CardBorderBrush}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="NAVIGATION" Style="{StaticResource EVODYX_CaptionText}" FontWeight="SemiBold" LetterSpacing="1"/>
+                    </Border>
+
+                    <!-- Nav Items -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Style="{StaticResource EVODYX_ScrollBar}">
+                        <StackPanel x:Name="NavStackPanel" Margin="8,8,8,0"/>
+                    </ScrollViewer>
+
+                    <!-- User/Version Info -->
+                    <Border Grid.Row="2" Padding="16" BorderBrush="{StaticResource EVODYX_CardBorderBrush}" BorderThickness="0,1,0,0">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="EVODYX v1.0.0" Style="{StaticResource EVODYX_CaptionText}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Windows 10/11 Gaming Optimizer" Style="{StaticResource EVODYX_CaptionText}" FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <Border Grid.Column="1" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Page Header -->
+                    <Border x:Name="PageHeader" Grid.Row="0" Padding="24,20,24,16" Background="{StaticResource EVODYX_DarkCharcoal}" BorderBrush="{StaticResource EVODYX_CardBorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock x:Name="PageTitle" Style="{StaticResource EVODYX_Heading2}" Text="DASHBOARD"/>
+                                <TextBlock x:Name="PageSubtitle" Style="{StaticResource EVODYX_BodyText}" Text="System overview and quick actions" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Page Content -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Style="{StaticResource EVODYX_ScrollBar}">
+                        <ContentControl x:Name="PageContent" Margin="24"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
