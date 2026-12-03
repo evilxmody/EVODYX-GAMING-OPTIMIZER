@@ -2,123 +2,125 @@ name: Build EVODYX Gaming Optimizer
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  actions: write
+    branches: [main, master]
 
 env:
   SOLUTION_FILE: EVODYX-Gaming-Optimizer.sln
   APP_PROJECT: src/EVODYX.App/EVODYX.App.csproj
   TEST_PROJECT: tests/EVODYX.Tests/EVODYX.Tests.csproj
-  CONFIGURATION: Release
-  RUNTIME: win-x64
+  PUBLISH_DIR: publish/win-x64
+  DIST_DIR: dist
+  EXE_NAME: EVODYX-GAMING-OPTIMIZER.exe
 
 jobs:
   build:
-    name: Build & Test
-    runs-on: windows-latest
-    timeout-minutes: 60
-
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-
-    - name: Setup .NET 8 SDK
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '8.0.x'
-
-    - name: Restore dependencies (full solution)
-      run: dotnet restore ${{ env.SOLUTION_FILE }} --runtime ${{ env.RUNTIME }}
-
-    - name: Build solution (includes tests)
-      run: dotnet build ${{ env.SOLUTION_FILE }} --configuration ${{ env.CONFIGURATION }} --runtime ${{ env.RUNTIME }} --no-restore
-
-    - name: Run tests
-      run: dotnet test ${{ env.TEST_PROJECT }} --configuration ${{ env.CONFIGURATION }} --runtime ${{ env.RUNTIME }} --no-build --no-restore --verbosity normal
-
-    - name: Publish self-contained application
-      run: |
-        dotnet publish ${{ env.APP_PROJECT }} `
-          --configuration ${{ env.CONFIGURATION }} `
-          --runtime ${{ env.RUNTIME }} `
-          --self-contained true `
-          -p:PublishSingleFile=true `
-          -p:EnableCompressionInSingleFile=true `
-          -p:PublishReadyToRun=true `
-          -p:PublishTrimmed=false `
-          -o ./publish `
-          --no-build
-
-    - name: Copy scripts and configs
-      run: |
-        Copy-Item -Path ./scripts -Destination ./publish/scripts -Recurse -Force
-        Copy-Item -Path ./profiles -Destination ./publish/profiles -Recurse -Force
-        Copy-Item -Path ./config -Destination ./publish/config -Recurse -Force
-        New-Item -ItemType Directory -Path ./publish/logs -Force
-        New-Item -ItemType Directory -Path ./publish/backups -Force
-        New-Item -ItemType Directory -Path ./publish/recovery -Force
-
-    - name: Verify EXE exists
-      run: |
-        if (Test-Path ./publish/EVODYX-GAMING-OPTIMIZER.exe) {
-          $size = [math]::Round((Get-Item ./publish/EVODYX-GAMING-OPTIMIZER.exe).Length / 1MB, 1)
-          Write-Host "✅ EXE found: $size MB"
-        } else {
-          Write-Error "❌ EXE not found!"
-          exit 1
-        }
-
-    - name: Create full distribution ZIP
-      run: |
-        Compress-Archive -Path ./publish/* -DestinationPath ./EVODYX-GAMING-OPTIMIZER-FULL.zip -Force
-
-    - name: Upload EXE artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: EVODYX-GAMING-OPTIMIZER-exe
-        path: ./publish/EVODYX-GAMING-OPTIMIZER.exe
-        retention-days: 30
-
-    - name: Upload full distribution ZIP
-      uses: actions/upload-artifact@v4
-      with:
-        name: EVODYX-GAMING-OPTIMIZER-FULL-zip
-        path: ./EVODYX-GAMING-OPTIMIZER-FULL.zip
-        retention-days: 30
-
-  release:
-    name: Create Release
-    needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    name: Build and Test
     runs-on: windows-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
-    - name: Download EXE artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: EVODYX-GAMING-OPTIMIZER-exe
-        path: ./release
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Download ZIP artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: EVODYX-GAMING-OPTIMIZER-FULL-zip
-        path: ./release
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-    - name: Create GitHub Release
-      uses: softprops/action-gh-release@v1
-      with:
-        files: |
-          ./release/EVODYX-GAMING-OPTIMIZER.exe
-          ./release/EVODYX-GAMING-OPTIMIZER-FULL.zip
-        generate_release_notes: true
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore solution
+        run: dotnet restore "${{ env.SOLUTION_FILE }}"
+
+      - name: Build solution (Release)
+        run: dotnet build "${{ env.SOLUTION_FILE }}" --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test "${{ env.TEST_PROJECT }}" --configuration Release --no-build --verbosity normal
+
+      - name: Publish WPF App (self-contained, single-file)
+        run: dotnet publish "${{ env.APP_PROJECT }}" --configuration Release --runtime win-x64 --self-contained true --output "${{ env.PUBLISH_DIR }}" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+
+      - name: Verify published EXE
+        run: |
+          $exePath = "${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}"
+          if (Test-Path $exePath) {
+            $size = (Get-Item $exePath).Length
+            if ($size -gt 0) {
+              Write-Host "✓ EXE found: $exePath ($size bytes)"
+            } else {
+              Write-Error "✗ EXE is empty: $exePath"
+              exit 1
+            }
+          } else {
+            Write-Error "✗ EXE not found at: $exePath"
+            exit 1
+          }
+
+      - name: Prepare distribution package
+        run: |
+          # Create distribution directory
+          New-Item -ItemType Directory -Force -Path "${{ env.DIST_DIR }}" | Out-Null
+
+          # Copy the published EXE
+          Copy-Item "${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}" "${{ env.DIST_DIR }}/${{ env.EXE_NAME }}" -Force
+
+          # Copy additional files if they exist (scripts, profiles, config, icon)
+          $sourceRoot = (Get-Location).Path
+
+          # Copy scripts folder
+          if (Test-Path "$sourceRoot/scripts") {
+            Copy-Item "$sourceRoot/scripts" "${{ env.DIST_DIR }}/scripts" -Recurse -Force
+            Write-Host "Copied scripts folder"
+          }
+
+          # Copy profiles folder
+          if (Test-Path "$sourceRoot/profiles") {
+            Copy-Item "$sourceRoot/profiles" "${{ env.DIST_DIR }}/profiles" -Recurse -Force
+            Write-Host "Copied profiles folder"
+          }
+
+          # Copy config folder
+          if (Test-Path "$sourceRoot/config") {
+            Copy-Item "$sourceRoot/config" "${{ env.DIST_DIR }}/config" -Recurse -Force
+            Write-Host "Copied config folder"
+          }
+
+          # Copy icon from assets folder
+          if (Test-Path "$sourceRoot/src/EVODYX.App/assets/evodyx.ico") {
+            Copy-Item "$sourceRoot/src/EVODYX.App/assets/evodyx.ico" "${{ env.DIST_DIR }}/evodyx.ico" -Force
+            Write-Host "Copied evodyx.ico"
+          } elseif (Test-Path "$sourceRoot/icon.ico") {
+            Copy-Item "$sourceRoot/icon.ico" "${{ env.DIST_DIR }}/icon.ico" -Force
+            Write-Host "Copied icon.ico from root"
+          }
+
+          # Copy README and LICENSE if present
+          foreach ($file in "README.md", "LICENSE", "CHANGELOG.md") {
+            if (Test-Path "$sourceRoot/$file") {
+              Copy-Item "$sourceRoot/$file" "${{ env.DIST_DIR }}/$file" -Force
+              Write-Host "Copied $file"
+            }
+          }
+
+      - name: Create distribution ZIP
+        run: |
+          $zipPath = "${{ env.DIST_DIR }}.zip"
+          Compress-Archive -Path "${{ env.DIST_DIR }}/*" -DestinationPath $zipPath -Force
+          $zipSize = (Get-Item $zipPath).Length
+          Write-Host "Created distribution ZIP: $zipPath ($zipSize bytes)"
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EVODYX-App-win-x64
+          path: ${{ env.PUBLISH_DIR }}/${{ env.EXE_NAME }}
+          retention-days: 30
+
+      - name: Upload distribution ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EVODYX-Distribution-win-x64
+          path: ${{ env.DIST_DIR }}.zip
+          retention-days: 30
