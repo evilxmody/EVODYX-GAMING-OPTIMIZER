@@ -1,0 +1,293 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Management;
+using System.Threading.Tasks;
+using EVODYX.Core.Interfaces;
+using EVODYX.Core.Models;
+using Microsoft.Extensions.Logging;
+
+namespace EVODYX.Services.Detectors
+{
+    public class BlueStacksDetector : IEmulatorDetector
+    {
+        private readonly ILogger<BlueStacksDetector> _logger;
+        private EmulatorState _currentState = EmulatorState.NotRunning;
+        private EmulatorInfo? _currentEmulatorInfo;
+        private Timer? _detectionTimer;
+
+        public EmulatorType SupportedType => EmulatorType.BlueStacks;
+
+        public event EventHandler<EmulatorStateChangedEventArgs>? StateChanged;
+
+        public BlueStacksDetector(ILogger<BlueStacksDetector> logger)
+        {
+            _logger = logger;
+        }
+
+        public async Task<EmulatorDetectionResult> DetectAsync()
+        {
+            try
+            {
+                var result = new EmulatorDetectionResult();
+                var allDetected = new List<EmulatorInfo>();
+
+                var bluestacksProcesses = await FindBlueStacksProcessesAsync();
+                if (bluestacksProcesses.Count > 0)
+                {
+                    var emulatorInfo = await BuildEmulatorInfoAsync(bluestacksProcesses);
+                    if (emulatorInfo != null)
+                    {
+                        allDetected.Add(emulatorInfo);
+                        result.Emulator = emulatorInfo;
+                        result.Success = true;
+                    }
+                }
+
+                result.AllDetected = allDetected;
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error detecting BlueStacks");
+                return new EmulatorDetectionResult
+                {
+                    Success = false,
+                    ErrorMessage = ex.Message
+                };
+            }
+        }
+
+        public async Task<bool> IsRunningAsync()
+        {
+            var processes = await FindBlueStacksProcessesAsync();
+            return processes.Count > 0;
+        }
+
+        public async Task<EmulatorInfo?> GetEmulatorInfoAsync()
+        {
+            var processes = await FindBlueStacksProcessesAsync();
+            if (processes.Count == 0)
+                return null;
+
+            return await BuildEmulatorInfoAsync(processes);
+        }
+
+        public void StartMonitoring(int intervalMs = 5000)
+        {
+            _detectionTimer?.Dispose();
+            _detectionTimer = new Timer(async _ => await CheckStateAsync(), null, 0, intervalMs);
+        }
+
+        public void StopMonitoring()
+        {
+            _detectionTimer?.Dispose();
+            _detectionTimer = null;
+        }
+
+        private async Task CheckStateAsync()
+        {
+            try
+            {
+                var isRunning = await IsRunningAsync();
+                var newState = isRunning ? EmulatorState.Running : EmulatorState.NotRunning;
+
+                if (newState != _currentState)
+                {
+                    var previousState = _currentState;
+                    _currentState = newState;
+
+                    EmulatorInfo? emulatorInfo = null;
+                    if (isRunning)
+                    {
+                        emulatorInfo = await GetEmulatorInfoAsync();
+                        _currentEmulatorInfo = emulatorInfo;
+                    }
+                    else
+                    {
+                        _currentEmulatorInfo = null;
+                    }
+
+                    StateChanged?.Invoke(this, new EmulatorStateChangedEventArgs
+                    {
+                        EmulatorType = SupportedType,
+                        PreviousState = previousState,
+                        CurrentState = newState,
+                        EmulatorInfo = emulatorInfo
+                    });
+
+                    _logger.LogInformation("BlueStacks state changed: {Previous} -> {Current}", previousState, newState);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error checking BlueStacks state");
+            }
+        }
+
+        private async Task<List<Process>> FindBlueStacksProcessesAsync()
+        {
+            var processes = new List<Process>();
+
+            var processNames = new[]
+            {
+                "HD-Player",
+                "BlueStacks",
+                "BlueStacks X",
+                "BstkSvc",
+                "HD-Agent",
+                "HD-LogRotator",
+                "HD-Updater"
+            };
+
+            foreach (var name in processNames)
+            {
+                try
+                {
+                    var found = Process.GetProcessesByName(name);
+                    processes.AddRange(found);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug(ex, "Error getting processes for {Name}", name);
+                }
+            }
+
+            return processes.DistinctBy(p => p.Id).ToList();
+        }
+
+        private async Task<EmulatorInfo?> BuildEmulatorInfoAsync(List<Process> processes)
+        {
+            try
+            {
+                var mainProcess = processes.FirstOrDefault(p =>
+                    p.ProcessName.Contains("HD-Player", StringComparison.OrdinalIgnoreCase) ||
+                    p.ProcessName.Contains("BlueStacks", StringComparison.OrdinalIgnoreCase));
+
+                if (mainProcess == null)
+                    mainProcess = processes.FirstOrDefault();
+
+                if (mainProcess == null)
+                    return null;
+
+                var installPath = GetInstallPath(mainProcess);
+                var version = GetVersion(mainProcess);
+
+                var processInfos = new List<ProcessInfo>();
+                long totalMemory = 0;
+                double totalCpu = 0;
+
+                foreach (var proc in processes)
+                {
+                    try
+                    {
+                        var procInfo = new ProcessInfo
+                        {
+                            ProcessId = proc.Id,
+                            ProcessName = proc.ProcessName,
+                            MainModulePath = GetMainModulePath(proc),
+                            MemoryBytes = proc.WorkingSet64,
+                            StartTime = proc.StartTime,
+                            Priority = proc.BasePriority,
+                            IsEmulatorProcess = IsEmulatorProcess(proc.ProcessName),
+                            HasMainWindow = proc.MainWindowHandle != IntPtr.Zero,
+                            WindowTitle = proc.MainWindowTitle
+                        };
+
+                        processInfos.Add(procInfo);
+                        totalMemory += procInfo.MemoryBytes;
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogDebug(ex, "Error getting info for process {Id}", proc.Id);
+                    }
+                }
+
+                return new EmulatorInfo
+                {
+                    Type = EmulatorType.BlueStacks,
+                    Name = "BlueStacks",
+                    DisplayName = "BlueStacks 5",
+                    ExecutablePath = mainProcess.MainModule?.FileName ?? string.Empty,
+                    InstallPath = installPath,
+                    Version = version,
+                    Processes = processInfos,
+                    State = _currentState,
+                    LastDetectedAt = DateTime.Now,
+                    TotalMemoryBytes = totalMemory,
+                    Metadata = new Dictionary<string, object>
+                    {
+                        { "processCount", processes.Count },
+                        { "mainProcessId", mainProcess.Id }
+                    }
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error building BlueStacks emulator info");
+                return null;
+            }
+        }
+
+        private string GetInstallPath(Process process)
+        {
+            try
+            {
+                var modulePath = process.MainModule?.FileName;
+                if (!string.IsNullOrEmpty(modulePath))
+                {
+                    var dir = Path.GetDirectoryName(modulePath);
+                    while (dir != null && !Directory.GetFiles(dir, "HD-Player.exe").Any() &&
+                           !Directory.GetFiles(dir, "BlueStacks.exe").Any())
+                    {
+                        var parent = Directory.GetParent(dir);
+                        if (parent == null) break;
+                        dir = parent.FullName;
+                    }
+                    return dir ?? string.Empty;
+                }
+            }
+            catch { }
+            return string.Empty;
+        }
+
+        private string GetVersion(Process process)
+        {
+            try
+            {
+                var modulePath = process.MainModule?.FileName;
+                if (!string.IsNullOrEmpty(modulePath) && File.Exists(modulePath))
+                {
+                    var versionInfo = FileVersionInfo.GetVersionInfo(modulePath);
+                    return versionInfo.FileVersion ?? string.Empty;
+                }
+            }
+            catch { }
+            return string.Empty;
+        }
+
+        private string GetMainModulePath(Process process)
+        {
+            try
+            {
+                return process.MainModule?.FileName ?? string.Empty;
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+
+        private bool IsEmulatorProcess(string processName)
+        {
+            var emulatorProcessNames = new[]
+            {
+                "HD-Player", "BlueStacks", "BstkSvc", "HD-Agent",
+                "HD-LogRotator", "HD-Updater", "BlueStacks X"
+            };
+            return emulatorProcessNames.Any(n =>
+                processName.Contains(n, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+}
