@@ -84,7 +84,7 @@ if ($Clean) {
 
 # Restore
 Write-Step "Restoring NuGet packages..."
-$restoreResult = dotnet restore $SolutionPath --runtime $Runtime
+$restoreResult = dotnet restore $SolutionPath
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Restore failed"
     exit $LASTEXITCODE
@@ -93,7 +93,7 @@ Write-Success "Packages restored"
 
 # Build
 Write-Step "Building solution ($Configuration)..."
-$buildResult = dotnet build $SolutionPath --configuration $Configuration --runtime $Runtime --no-restore
+$buildResult = dotnet build $SolutionPath --configuration $Configuration --no-restore
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Build failed"
     exit $LASTEXITCODE
@@ -103,7 +103,7 @@ Write-Success "Build complete"
 # Run Tests
 if ($RunTests) {
     Write-Step "Running tests..."
-    $testResult = dotnet test $TestProject --configuration $Configuration --runtime $Runtime --no-build --no-restore --verbosity normal
+    $testResult = dotnet test $TestProject --configuration $Configuration --no-build --verbosity normal
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Some tests failed (check output above)"
         exit $LASTEXITCODE

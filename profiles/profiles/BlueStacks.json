@@ -1,0 +1,36 @@
+{
+  "Type": "BlueStacks",
+  "Name": "BlueStacks",
+  "DisplayName": "BlueStacks 5",
+  "Enabled": true,
+  "Settings": {
+    "EnableGamingMode": true,
+    "EnableFocusAssist": true,
+    "OptimizePowerPlan": true,
+    "PreferredPowerPlan": "Ultimate Performance",
+    "SuspendBackgroundProcesses": true,
+    "ProcessWhitelist": [
+      "HD-Player",
+      "BlueStacks",
+      "BstkSvc",
+      "HD-Agent",
+      "HD-LogRotator",
+      "HD-Updater",
+      "BlueStacks X"
+    ],
+    "ProcessBlacklist": [],
+    "CpuPriority": 0,
+    "MemoryLimitMB": 0,
+    "AdvancedSettings": {
+      "enableHyperV": true,
+      "enableVirtualization": true,
+      "gpuMode": "auto",
+      "ramSizeMB": 4096,
+      "cpuCores": 4,
+      "resolution": "1920x1080",
+      "dpi": 240,
+      "fpsCap": 60
+    }
+  },
+  "CustomSettings": {}
+}

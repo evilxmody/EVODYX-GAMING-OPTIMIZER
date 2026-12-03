@@ -1,30 +1,27 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Configuration;
-using EVODYX.Core.Configuration;
-using EVODYX.Core.Interfaces;
 
 namespace EVODYX.Core
 {
     /// <summary>
-    /// Core dependency injection extensions.
-    /// EVODYX.Core only registers its own interfaces and implementations.
-    /// Application-layer services (Services, Monitoring, ProcessManager, Profiles, Backup)
-    /// are registered in the composition root (EVODYX.App).
+    /// Registers EVODYX.Core services only. Logging providers are configured by the host
+    /// in the application composition root.
     /// </summary>
     public static class DependencyInjection
     {
-        public static IServiceCollection AddEVODYXCore(this IServiceCollection services, IConfiguration? configuration = null)
+        public static IServiceCollection AddEVODYXCore(
+            this IServiceCollection services,
+            Microsoft.Extensions.Configuration.IConfiguration? configuration = null)
         {
-            services.AddSingleton<IConfigurationManager, ConfigurationManager>();
-            services.AddSingleton(sp => sp.GetRequiredService<IConfigurationManager>().Configuration);
+            services.AddSingleton<
+                EVODYX.Core.Configuration.IConfigurationManager,
+                EVODYX.Core.Configuration.ConfigurationManager>();
 
-            services.AddLogging(builder =>
-            {
-                builder.AddConsole();
-                builder.AddDebug();
-                builder.SetMinimumLevel(LogLevel.Information);
-            });
+            services.AddSingleton(sp =>
+                sp.GetRequiredService<EVODYX.Core.Configuration.IConfigurationManager>().Configuration);
+
+            // The Generic Host configures logging providers. Core only sets the level.
+            services.AddLogging(builder => builder.SetMinimumLevel(LogLevel.Information));
 
             return services;
         }

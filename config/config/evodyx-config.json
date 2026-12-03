@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "general": {
+    "autoStartWithWindows": false,
+    "minimizeToTray": true,
+    "startMinimized": false,
+    "checkForUpdates": true,
+    "language": "en-US",
+    "theme": "Dark"
+  },
+  "gamingMode": {
+    "enabled": true,
+    "autoActivateOnEmulatorDetected": true,
+    "enableFocusAssist": true,
+    "suppressNotifications": true,
+    "optimizePowerPlan": true,
+    "preferredPowerPlan": "Ultimate Performance",
+    "suspendBackgroundProcesses": true,
+    "restoreOnExit": true,
+    "emulatorDetectionIntervalMs": 5000
+  },
+  "monitoring": {
+    "enabled": true,
+    "updateIntervalMs": 1000,
+    "showCpuTemperature": true,
+    "showGpuTemperature": true,
+    "showGpuUsage": true,
+    "historyLength": 60,
+    "alertThresholds": {
+      "cpuUsagePercent": 90,
+      "gpuUsagePercent": 95,
+      "ramUsagePercent": 90,
+      "cpuTemperatureCelsius": 85,
+      "gpuTemperatureCelsius": 85
+    }
+  },
+  "profiles": {
+    "BlueStacks": {
+      "enabled": true,
+      "processNames": [
+        "HD-Player",
+        "BlueStacks",
+        "BstkSvc",
+        "HD-Agent",
+        "HD-LogRotator",
+        "HD-Updater",
+        "BlueStacks X"
+      ],
+      "customSettings": {},
+      "priority": 0
+    },
+    "MSIAppPlayer": {
+      "enabled": true,
+      "processNames": [
+        "MSIAppPlayer",
+        "AppPlayer",
+        "Nox",
+        "NoxVMHandle",
+        "NoxAdb",
+        "NoxKeyboard"
+      ],
+      "customSettings": {},
+      "priority": 0
+    },
+    "GameLoop": {
+      "enabled": true,
+      "processNames": [
+        "GameLoop",
+        "TxGameAssistant",
+        "AndroidEmulator",
+        "aow_exe",
+        "GameLoopVM",
+        "GameLoopService"
+      ],
+      "customSettings": {},
+      "priority": 0
+    }
+  },
+  "processManager": {
+    "whitelist": [
+      "explorer.exe",
+      "dwm.exe",
+      "csrss.exe",
+      "winlogon.exe",
+      "services.exe",
+      "lsass.exe",
+      "svchost.exe",
+      "wininit.exe",
+      "fontdrvhost.exe",
+      "audiodg.exe",
+      "conhost.exe",
+      "taskhostw.exe",
+      "startmenuexperiencehost.exe",
+      "textinputhost.exe",
+      "searchindexer.exe",
+      "searchprotocolhost.exe",
+      "searchfilterhost.exe"
+    ],
+    "blacklist": [
+      "msmpeng.exe",
+      "mrt.exe",
+      "msascui.exe",
+      "windowsdefender.exe",
+      "wudfhost.exe",
+      "spoolsv.exe",
+      "spooler.exe"
+    ],
+    "protectSystemProcesses": true,
+    "protectSecurityProcesses": true,
+    "protectGraphicsProcesses": true,
+    "protectAudioProcesses": true,
+    "protectNetworkProcesses": true,
+    "protectInputProcesses": true,
+    "protectSelf": true,
+    "warnBeforeSuspendingUnsavedApps": true
+  },
+  "backup": {
+    "autoBackupBeforeChanges": true,
+    "maxBackups": 50,
+    "backupDirectory": "backups",
+    "includeRegistry": true,
+    "includeProcessState": true,
+    "includePowerSettings": true,
+    "compressBackups": true
+  },
+  "optimization": {
+    "manageStartupApps": true,
+    "cleanTempFiles": true,
+    "gameModeEnabled": true,
+    "backgroundAppManagement": true,
+    "networkOptimization": false,
+    "nvidiaOptimization": false
+  }
+}

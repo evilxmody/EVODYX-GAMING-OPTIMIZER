@@ -1,0 +1,36 @@
+{
+  "Type": "GameLoop",
+  "Name": "GameLoop",
+  "DisplayName": "GameLoop",
+  "Enabled": true,
+  "Settings": {
+    "EnableGamingMode": true,
+    "EnableFocusAssist": true,
+    "OptimizePowerPlan": true,
+    "PreferredPowerPlan": "Ultimate Performance",
+    "SuspendBackgroundProcesses": true,
+    "ProcessWhitelist": [
+      "GameLoop",
+      "TxGameAssistant",
+      "AndroidEmulator",
+      "aow_exe",
+      "GameLoopVM",
+      "GameLoopService"
+    ],
+    "ProcessBlacklist": [],
+    "CpuPriority": 0,
+    "MemoryLimitMB": 0,
+    "AdvancedSettings": {
+      "enableVirtualization": true,
+      "gpuMode": "auto",
+      "ramSizeMB": 4096,
+      "cpuCores": 4,
+      "resolution": "1920x1080",
+      "dpi": 240,
+      "fpsCap": 60,
+      "rootAccess": false,
+      "engineMode": "performance"
+    }
+  },
+  "CustomSettings": {}
+}

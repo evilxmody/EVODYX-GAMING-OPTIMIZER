@@ -3,7 +3,6 @@ using System.IO;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using EVODYX.App.ViewModels;
 using EVODYX.App.Views;
 using EVODYX.Core;
@@ -61,13 +60,6 @@ namespace EVODYX.App
                     services.AddTransient<OptimizationView>();
                     services.AddTransient<BackupRestoreView>();
                     services.AddTransient<SettingsView>();
-                })
-                .ConfigureLogging(logging =>
-                {
-                    logging.ClearProviders();
-                    logging.AddConsole();
-                    logging.AddDebug();
-                    logging.SetMinimumLevel(LogLevel.Information);
                 });
         }
     }
